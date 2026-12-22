@@ -1,0 +1,37 @@
+app-id: io.github.momentum_anc
+runtime: org.gnome.Platform
+runtime-version: '50'
+sdk: org.gnome.Sdk
+command: momentum-anc
+
+finish-args:
+  # windowing
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # AF_BLUETOOTH sockets for the RFCOMM link to the headset. The kernel only
+  # offers Bluetooth sockets in the initial network namespace, so the sandbox
+  # has to share the host's; --allow=bluetooth alone still gets EAFNOSUPPORT.
+  # The app makes no network connections.
+  - --allow=bluetooth
+  - --share=network
+  # BlueZ's object manager on the system bus, to find the paired headset
+  - --system-talk-name=org.bluez
+
+modules:
+  # The GNOME SDK already ships the BlueZ headers and libbluetooth.so, and the
+  # platform ships libbluetooth.so.3, so the app is the only module.
+  - name: momentum-anc
+    buildsystem: meson
+    run-tests: true
+    sources:
+      - type: dir
+        path: ../..
+        skip:
+          - .git
+          - build
+          - build-deb
+          - build-rpm
+          - build-flatpak
+          - .flatpak-builder

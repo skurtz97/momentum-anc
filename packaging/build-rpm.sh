@@ -1,10 +1,7 @@
 #!/bin/sh
 # Builds an .rpm from the working tree. Needs rpmbuild plus the build
 # dependencies (gtk4-devel, libadwaita-devel, bluez-libs-devel, meson, gcc).
-# On a non-RPM host, run it in a container:
-#   podman run --rm -v "$PWD:/src:z" -w /src fedora:latest sh -c \
-#     'dnf -y install rpm-build meson gcc pkgconf-pkg-config gtk4-devel \
-#      libadwaita-devel bluez-libs-devel && ./packaging/build-rpm.sh'
+# On a non-RPM host, use ./packaging/podman-build.sh rpm instead.
 set -eu
 
 root=$(cd "$(dirname "$0")/.." && pwd)
