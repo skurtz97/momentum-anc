@@ -52,6 +52,9 @@ sudo dnf install ./momentum-anc-0.1.0-1.fc45.x86_64.rpm
 
 # Debian / Ubuntu
 sudo apt install ./momentum-anc_0.1.0_amd64.deb
+
+# Flatpak, any distribution
+flatpak install --user ./momentum-anc-0.1.0.flatpak
 ```
 
 ### From source
@@ -104,9 +107,30 @@ Bluetooth service list, so discovery matches on the BlueZ alias instead of a UUI
 
 ## Packaging
 
-Both packages install the same four files — the binary, a `.desktop` entry, an
+All three packages install the same four files — the binary, a `.desktop` entry, an
 AppStream metainfo file, and a scalable icon — and take their version from
 `meson.build`.
+
+### In containers (recommended)
+
+With only [Podman](https://podman.io) on the host, build any or all of them in a
+container:
+
+```sh
+./packaging/podman-build.sh            # deb, rpm and flatpak
+./packaging/podman-build.sh deb        # Debian trixie   -> momentum-anc_0.1.0_amd64.deb
+./packaging/podman-build.sh rpm        # Fedora latest   -> build-rpm/rpmbuild/RPMS/x86_64/*.rpm
+./packaging/podman-build.sh flatpak    # Fedora + flatpak-builder -> momentum-anc-0.1.0.flatpak
+```
+
+Each target mounts the tree into a fresh container, installs the build dependencies
+there, and runs the matching `packaging/build-*.sh` script below. The flatpak
+container runs `--privileged` because `flatpak-builder` sandboxes each build step
+with bubblewrap. It keeps the GNOME runtime (about 1 GB) in the Podman volume
+`momentum-anc-flatpak`, so only the first build downloads it; remove it with
+`podman volume rm momentum-anc-flatpak`.
+
+The scripts can also run directly on a host that has the build dependencies.
 
 ### Deb
 
@@ -126,9 +150,34 @@ The script runs `meson install` into a staging directory, writes the control fil
 
 The script tars the working tree, stamps the current version into
 `packaging/momentum-anc.spec`, and runs `rpmbuild -bb`; `%check` runs `meson test`
-during the build. On a non-RPM host the header of the script has a ready-made
-`podman run … fedora` line that does the same in a container.
+during the build.
 
+### Flatpak
+
+```sh
+./packaging/build-flatpak.sh            # -> momentum-anc-0.1.0.flatpak
+./packaging/build-flatpak.sh --install  # and install it for the current user
+```
+
+The manifest, `packaging/flatpak/io.github.momentum_anc.yaml`, builds the tree against
+`org.gnome.Platform//50`. The GNOME SDK already ships the BlueZ headers and
+`libbluetooth`, so the app is the only module. The script uses the host
+`flatpak-builder`, or the `org.flatpak.Builder` app from Flathub when there is none.
+Either way it exports to a local repository and installs the bundle with the host
+`flatpak`, so the exported launcher gets a working `Exec=/usr/bin/flatpak …` line and
+needs no patching.
+
+The sandbox permissions are:
+
+* `--allow=bluetooth` and `--share=network` for the RFCOMM socket. The kernel only
+  offers Bluetooth sockets in the host's network namespace, so without
+  `--share=network` `socket(AF_BLUETOOTH, …)` fails with `EAFNOSUPPORT` even though
+  Bluetooth is allowed. The app opens no network connections.
+* `--system-talk-name=org.bluez` to find the paired headset.
+* Wayland/X11, IPC and DRI for the window.
+
+The Flatpak and the RPM or Deb use the same app id, so install only one of them. With
+both installed, the Flatpak's launcher hides the native one.
 ## How it works
 
 ```text
@@ -139,7 +188,8 @@ src/ui.[ch]       libadwaita window and rows
 src/main.c        argument parsing, application startup
 src/test-gaia.c   assert-based tests for build/parse/decode
 data/             .desktop, AppStream metainfo and icon, installed by meson
-packaging/        deb/rpm build scripts, rpm spec, icon source
+packaging/        deb/rpm/flatpak build scripts, rpm spec, flatpak manifest,
+                  podman wrapper
 docs/protocol.md  the protocol notes
 ```
 
