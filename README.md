@@ -48,13 +48,13 @@ downloads yet.
 
 ```sh
 # Fedora / openSUSE, from the finished .rpm
-sudo dnf install ./momentum-anc-0.1.0-1.fc45.x86_64.rpm
+sudo dnf install ./momentum-anc-1.0.0-1.fc45.x86_64.rpm
 
 # Debian / Ubuntu
-sudo apt install ./momentum-anc_0.1.0_amd64.deb
+sudo apt install ./momentum-anc_1.0.0_amd64.deb
 
 # Flatpak, any distribution
-flatpak install --user ./momentum-anc-0.1.0.flatpak
+flatpak install --user ./momentum-anc-1.0.0.flatpak
 ```
 
 ### From source
@@ -118,9 +118,9 @@ container:
 
 ```sh
 ./packaging/podman-build.sh            # deb, rpm and flatpak
-./packaging/podman-build.sh deb        # Debian trixie   -> momentum-anc_0.1.0_amd64.deb
+./packaging/podman-build.sh deb        # Debian trixie   -> momentum-anc_1.0.0_amd64.deb
 ./packaging/podman-build.sh rpm        # Fedora latest   -> build-rpm/rpmbuild/RPMS/x86_64/*.rpm
-./packaging/podman-build.sh flatpak    # Fedora + flatpak-builder -> momentum-anc-0.1.0.flatpak
+./packaging/podman-build.sh flatpak    # Fedora + flatpak-builder -> momentum-anc-1.0.0.flatpak
 ```
 
 Each target mounts the tree into a fresh container, installs the build dependencies
@@ -135,7 +135,7 @@ The scripts can also run directly on a host that has the build dependencies.
 ### Deb
 
 ```sh
-./packaging/build-deb.sh          # -> momentum-anc_0.1.0_amd64.deb
+./packaging/build-deb.sh          # -> momentum-anc_1.0.0_amd64.deb
 ```
 
 The script runs `meson install` into a staging directory, writes the control file
@@ -155,7 +155,7 @@ during the build.
 ### Flatpak
 
 ```sh
-./packaging/build-flatpak.sh            # -> momentum-anc-0.1.0.flatpak
+./packaging/build-flatpak.sh            # -> momentum-anc-1.0.0.flatpak
 ./packaging/build-flatpak.sh --install  # and install it for the current user
 ```
 

@@ -1,5 +1,5 @@
 Name:           momentum-anc
-Version:        0.1.0
+Version:        1.0.0
 Release:        1%{?dist}
 Summary:        Control noise cancellation on the Sennheiser MOMENTUM 4
 
@@ -19,7 +19,8 @@ Requires:       bluez-libs
 %description
 GTK 4 application that talks to a paired Sennheiser MOMENTUM 4 over Bluetooth
 Classic (GAIA v3 over RFCOMM). It switches noise cancellation, transparency and
-adaptive mode, and shows the battery level.
+adaptive mode, bass boost and a five-band equalizer, and shows the battery level
+and firmware version.
 
 %prep
 %autosetup
@@ -42,5 +43,8 @@ adaptive mode, and shows the battery level.
 %{_datadir}/icons/hicolor/scalable/apps/io.github.momentum_anc.svg
 
 %changelog
+* Tue Dec 22 2026 skurtz97 <skurtz97@users.noreply.github.com> - 1.0.0-1
+- Equalizer, bass boost, firmware readout and auto-reconnect
+
 * Wed Nov 11 2026 skurtz97 <skurtz97@users.noreply.github.com> - 0.1.0-1
 - Initial package
