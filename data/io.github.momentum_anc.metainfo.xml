@@ -13,7 +13,9 @@
     <ul>
       <li>Active noise cancellation and transparency, on or off</li>
       <li>Adaptive noise cancellation</li>
-      <li>Battery level</li>
+      <li>Bass boost and a five-band equalizer</li>
+      <li>Battery level and firmware version</li>
+      <li>Automatic reconnection</li>
     </ul>
   </description>
   <launchable type="desktop-id">io.github.momentum_anc.desktop</launchable>
@@ -26,6 +28,16 @@
   </categories>
   <content_rating type="oars-1.1"/>
   <releases>
+    <release version="1.0.0" date="2026-12-22">
+      <description>
+        <p>First stable release, packaged as .deb, .rpm and Flatpak.</p>
+        <ul>
+          <li>Equalizer, bass boost and firmware readout</li>
+          <li>Automatic reconnection to the headset</li>
+          <li>Flatpak sandbox can open the Bluetooth socket</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-11-11"/>
   </releases>
 </component>

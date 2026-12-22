@@ -31,7 +31,8 @@ Depends: libgtk-4-1 (>= 4.16), libadwaita-1-0 (>= 1.6), libbluetooth3
 Description: Control noise cancellation on the Sennheiser MOMENTUM 4
  GTK 4 application that talks to a paired MOMENTUM 4 over Bluetooth Classic
  (GAIA v3 over RFCOMM) and switches noise cancellation, transparency and
- adaptive mode, and shows the battery level.
+ adaptive mode, bass boost and a five-band equalizer, and shows the battery
+ level and firmware version.
 EOF
 
 out=$root/${name}_${version}_${arch}.deb
